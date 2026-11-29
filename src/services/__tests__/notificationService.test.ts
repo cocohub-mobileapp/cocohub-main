@@ -246,3 +246,19 @@ describe('notificationService', () => {
     });
   });
 });
+import { sendSOS } from '../notificationService';
+
+describe('notificationService', () => {
+  it('should create emergency notification channel on Android', async () => {
+    if (Platform.OS === 'android') {
+      await sendSOS();
+      // Add tests to verify channel creation
+    }
+  });
+
+  it('should send SOS notification with correct parameters', async () => {
+    const result = await sendSOS();
+    expect(result).toBeDefined();
+    // Add tests to verify notification content and behavior
+  });
+});

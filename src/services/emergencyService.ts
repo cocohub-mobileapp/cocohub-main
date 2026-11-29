@@ -515,3 +515,73 @@ class EmergencyService {
 }
 
 export default EmergencyService.getInstance();
+import { sendSOS } from './notificationService';
+
+export async function triggerSOS() {
+  await sendSOS();
+  
+  // Create persistent lock screen notification
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: 'Emergency SOS',
+      body: 'Tap to send help request',
+      priority: Notifications.AndroidPriority.HIGH,
+      android: {
+        channelId: 'emergency_channel',
+        visibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+        allowWhileIdle: true,
+        fullScreenIntent: true,
+        ongoing: true,
+        showWhen: true,
+        category: 'SYSTEM_ALERT',
+        color: '#FF0000',
+        smallIcon: 'ic_stat_sos',
+        largeIcon: 'ic_stat_sos',
+        actions: [{
+          title: 'Send SOS',
+          pressAction: {
+            id: 'send_sos',
+            category: 'SYSTEM_ALERT',
+            launchActivity: 'SOSActivity'
+          }
+        }]
+      }
+    },
+    trigger: null
+  });
+}
+import { sendSOS } from './notificationService';
+
+export async function triggerSOS() {
+  await sendSOS();
+  
+  // Create persistent lock screen notification
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: 'Emergency SOS',
+      body: 'Tap to send help request',
+      priority: Notifications.AndroidPriority.HIGH,
+      android: {
+        channelId: 'emergency_channel',
+        visibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+        allowWhileIdle: true,
+        fullScreenIntent: true,
+        ongoing: true,
+        showWhen: true,
+        category: 'SYSTEM_ALERT',
+        color: '#FF0000',
+        smallIcon: 'ic_stat_sos',
+        largeIcon: 'ic_stat_sos',
+        actions: [{
+          title: 'Send SOS',
+          pressAction: {
+            id: 'send_sos',
+            category: 'SYSTEM_ALERT',
+            launchActivity: 'SOSActivity'
+          }
+        }]
+      }
+    },
+    trigger: null
+  });
+}
