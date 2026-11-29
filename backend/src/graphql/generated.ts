@@ -1,21 +1,16 @@
-import {
-  type GraphQLResolveInfo,
-  type GraphQLScalarType,
-  type GraphQLScalarTypeConfig,
-} from 'graphql';
-
-import { type GraphQLContext } from './context';
+import { GraphQLResolveInfo, GraphQLScalarType, GraphQLScalarTypeConfig } from 'graphql';
+import { GraphQLContext } from './context';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 export type RequireFields<T, K extends keyof T> = Omit<T, K> & { [P in K]-?: NonNullable<T[P]> };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
-  ID: { input: string; output: string };
-  String: { input: string; output: string };
-  Boolean: { input: boolean; output: boolean };
-  Int: { input: number; output: number };
-  Float: { input: number; output: number };
-  DateTime: { input: string; output: string };
+  ID: { input: string; output: string; }
+  String: { input: string; output: string; }
+  Boolean: { input: boolean; output: boolean; }
+  Int: { input: number; output: number; }
+  Float: { input: number; output: number; }
+  DateTime: { input: string; output: string; }
 };
 
 export type Appointment = {
@@ -113,7 +108,12 @@ export type MedicalRecord = {
   visitDate: Scalars['DateTime']['output'];
 };
 
-export type MedicalRecordType = 'checkup' | 'other' | 'surgery' | 'treatment' | 'vaccination';
+export type MedicalRecordType =
+  | 'checkup'
+  | 'other'
+  | 'surgery'
+  | 'treatment'
+  | 'vaccination';
 
 export type Medication = {
   __typename?: 'Medication';
@@ -140,7 +140,11 @@ export type MedicationFrequency =
   | 'twice_daily'
   | 'weekly';
 
-export type MedicationStatus = 'active' | 'completed' | 'discontinued' | 'paused';
+export type MedicationStatus =
+  | 'active'
+  | 'completed'
+  | 'discontinued'
+  | 'paused';
 
 export type Mutation = {
   __typename?: 'Mutation';
@@ -155,39 +159,48 @@ export type Mutation = {
   updatePet: Pet;
 };
 
+
 export type MutationCreateAppointmentArgs = {
   input: CreateAppointmentInput;
 };
+
 
 export type MutationCreateMedicalRecordArgs = {
   input: CreateMedicalRecordInput;
 };
 
+
 export type MutationCreateMedicationArgs = {
   input: CreateMedicationInput;
 };
+
 
 export type MutationCreatePetArgs = {
   input: CreatePetInput;
 };
 
+
 export type MutationDeletePetArgs = {
   id: Scalars['ID']['input'];
 };
 
+
 export type MutationTriggerSosArgs = {
   input: TriggerSosInput;
 };
+
 
 export type MutationUpdateAppointmentArgs = {
   id: Scalars['ID']['input'];
   input: UpdateAppointmentInput;
 };
 
+
 export type MutationUpdateMedicationArgs = {
   id: Scalars['ID']['input'];
   input: UpdateMedicationInput;
 };
+
 
 export type MutationUpdatePetArgs = {
   id: Scalars['ID']['input'];
@@ -228,33 +241,41 @@ export type Query = {
   users: Array<User>;
 };
 
+
 export type QueryAppointmentArgs = {
   id: Scalars['ID']['input'];
 };
+
 
 export type QueryMedicalRecordArgs = {
   id: Scalars['ID']['input'];
 };
 
+
 export type QueryMedicationArgs = {
   id: Scalars['ID']['input'];
 };
+
 
 export type QueryPetArgs = {
   id: Scalars['ID']['input'];
 };
 
+
 export type QueryPetAppointmentsArgs = {
   petId: Scalars['ID']['input'];
 };
+
 
 export type QueryPetMedicalRecordsArgs = {
   petId: Scalars['ID']['input'];
 };
 
+
 export type QueryPetMedicationsArgs = {
   petId: Scalars['ID']['input'];
 };
+
 
 export type QueryUserArgs = {
   id: Scalars['ID']['input'];
@@ -271,7 +292,12 @@ export type SosAlert = {
   userId: Scalars['ID']['output'];
 };
 
-export type Species = 'bird' | 'cat' | 'dog' | 'other' | 'rabbit';
+export type Species =
+  | 'bird'
+  | 'cat'
+  | 'dog'
+  | 'other'
+  | 'rabbit';
 
 export type Subscription = {
   __typename?: 'Subscription';
@@ -336,53 +362,44 @@ export type User = {
   updatedAt: Scalars['DateTime']['output'];
 };
 
-export type UserRole = 'admin' | 'owner' | 'vet';
+export type UserRole =
+  | 'admin'
+  | 'owner'
+  | 'vet';
 
 export type WithIndex<TObject> = TObject & Record<string, any>;
 export type ResolversObject<TObject> = WithIndex<TObject>;
 
 export type ResolverTypeWrapper<T> = Promise<T> | T;
 
+
 export type ResolverWithResolve<TResult, TParent, TContext, TArgs> = {
   resolve: ResolverFn<TResult, TParent, TContext, TArgs>;
 };
-export type Resolver<
-  TResult,
-  TParent = Record<PropertyKey, never>,
-  TContext = Record<PropertyKey, never>,
-  TArgs = Record<PropertyKey, never>,
-> =
-  | ResolverFn<TResult, TParent, TContext, TArgs>
-  | ResolverWithResolve<TResult, TParent, TContext, TArgs>;
+export type Resolver<TResult, TParent = Record<PropertyKey, never>, TContext = Record<PropertyKey, never>, TArgs = Record<PropertyKey, never>> = ResolverFn<TResult, TParent, TContext, TArgs> | ResolverWithResolve<TResult, TParent, TContext, TArgs>;
 
 export type ResolverFn<TResult, TParent, TContext, TArgs> = (
   parent: TParent,
   args: TArgs,
   context: TContext,
-  info: GraphQLResolveInfo,
+  info: GraphQLResolveInfo
 ) => Promise<TResult> | TResult;
 
 export type SubscriptionSubscribeFn<TResult, TParent, TContext, TArgs> = (
   parent: TParent,
   args: TArgs,
   context: TContext,
-  info: GraphQLResolveInfo,
+  info: GraphQLResolveInfo
 ) => AsyncIterable<TResult> | Promise<AsyncIterable<TResult>>;
 
 export type SubscriptionResolveFn<TResult, TParent, TContext, TArgs> = (
   parent: TParent,
   args: TArgs,
   context: TContext,
-  info: GraphQLResolveInfo,
+  info: GraphQLResolveInfo
 ) => TResult | Promise<TResult>;
 
-export interface SubscriptionSubscriberObject<
-  TResult,
-  TKey extends string,
-  TParent,
-  TContext,
-  TArgs,
-> {
+export interface SubscriptionSubscriberObject<TResult, TKey extends string, TParent, TContext, TArgs> {
   subscribe: SubscriptionSubscribeFn<{ [key in TKey]: TResult }, TParent, TContext, TArgs>;
   resolve?: SubscriptionResolveFn<TResult, { [key in TKey]: TResult }, TContext, TArgs>;
 }
@@ -396,45 +413,31 @@ export type SubscriptionObject<TResult, TKey extends string, TParent, TContext, 
   | SubscriptionSubscriberObject<TResult, TKey, TParent, TContext, TArgs>
   | SubscriptionResolverObject<TResult, TParent, TContext, TArgs>;
 
-export type SubscriptionResolver<
-  TResult,
-  TKey extends string,
-  TParent = Record<PropertyKey, never>,
-  TContext = Record<PropertyKey, never>,
-  TArgs = Record<PropertyKey, never>,
-> =
+export type SubscriptionResolver<TResult, TKey extends string, TParent = Record<PropertyKey, never>, TContext = Record<PropertyKey, never>, TArgs = Record<PropertyKey, never>> =
   | ((...args: any[]) => SubscriptionObject<TResult, TKey, TParent, TContext, TArgs>)
   | SubscriptionObject<TResult, TKey, TParent, TContext, TArgs>;
 
-export type TypeResolveFn<
-  TTypes,
-  TParent = Record<PropertyKey, never>,
-  TContext = Record<PropertyKey, never>,
-> = (
+export type TypeResolveFn<TTypes, TParent = Record<PropertyKey, never>, TContext = Record<PropertyKey, never>> = (
   parent: TParent,
   context: TContext,
-  info: GraphQLResolveInfo,
+  info: GraphQLResolveInfo
 ) => Maybe<TTypes> | Promise<Maybe<TTypes>>;
 
-export type IsTypeOfResolverFn<
-  T = Record<PropertyKey, never>,
-  TContext = Record<PropertyKey, never>,
-> = (obj: T, context: TContext, info: GraphQLResolveInfo) => boolean | Promise<boolean>;
+export type IsTypeOfResolverFn<T = Record<PropertyKey, never>, TContext = Record<PropertyKey, never>> = (obj: T, context: TContext, info: GraphQLResolveInfo) => boolean | Promise<boolean>;
 
 export type NextResolverFn<T> = () => Promise<T>;
 
-export type DirectiveResolverFn<
-  TResult = Record<PropertyKey, never>,
-  TParent = Record<PropertyKey, never>,
-  TContext = Record<PropertyKey, never>,
-  TArgs = Record<PropertyKey, never>,
-> = (
+export type DirectiveResolverFn<TResult = Record<PropertyKey, never>, TParent = Record<PropertyKey, never>, TContext = Record<PropertyKey, never>, TArgs = Record<PropertyKey, never>> = (
   next: NextResolverFn<TResult>,
   parent: TParent,
   args: TArgs,
   context: TContext,
-  info: GraphQLResolveInfo,
+  info: GraphQLResolveInfo
 ) => TResult | Promise<TResult>;
+
+
+
+
 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = ResolversObject<{
@@ -499,10 +502,7 @@ export type ResolversParentTypes = ResolversObject<{
   User: User;
 }>;
 
-export type AppointmentResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['Appointment'] = ResolversParentTypes['Appointment'],
-> = ResolversObject<{
+export type AppointmentResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Appointment'] = ResolversParentTypes['Appointment']> = ResolversObject<{
   createdAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
   date?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   durationMinutes?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
@@ -518,15 +518,11 @@ export type AppointmentResolvers<
   vetId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 }>;
 
-export interface DateTimeScalarConfig
-  extends GraphQLScalarTypeConfig<ResolversTypes['DateTime'], any> {
+export interface DateTimeScalarConfig extends GraphQLScalarTypeConfig<ResolversTypes['DateTime'], any> {
   name: 'DateTime';
 }
 
-export type MedicalRecordResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['MedicalRecord'] = ResolversParentTypes['MedicalRecord'],
-> = ResolversObject<{
+export type MedicalRecordResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['MedicalRecord'] = ResolversParentTypes['MedicalRecord']> = ResolversObject<{
   createdAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
   diagnosis?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
@@ -542,10 +538,7 @@ export type MedicalRecordResolvers<
   visitDate?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
 }>;
 
-export type MedicationResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['Medication'] = ResolversParentTypes['Medication'],
-> = ResolversObject<{
+export type MedicationResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Medication'] = ResolversParentTypes['Medication']> = ResolversObject<{
   createdAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
   dosage?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   durationDays?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
@@ -561,70 +554,19 @@ export type MedicationResolvers<
   updatedAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
 }>;
 
-export type MutationResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation'],
-> = ResolversObject<{
-  createAppointment?: Resolver<
-    ResolversTypes['Appointment'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationCreateAppointmentArgs, 'input'>
-  >;
-  createMedicalRecord?: Resolver<
-    ResolversTypes['MedicalRecord'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationCreateMedicalRecordArgs, 'input'>
-  >;
-  createMedication?: Resolver<
-    ResolversTypes['Medication'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationCreateMedicationArgs, 'input'>
-  >;
-  createPet?: Resolver<
-    ResolversTypes['Pet'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationCreatePetArgs, 'input'>
-  >;
-  deletePet?: Resolver<
-    ResolversTypes['Boolean'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationDeletePetArgs, 'id'>
-  >;
-  triggerSos?: Resolver<
-    ResolversTypes['SosAlert'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationTriggerSosArgs, 'input'>
-  >;
-  updateAppointment?: Resolver<
-    ResolversTypes['Appointment'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationUpdateAppointmentArgs, 'id' | 'input'>
-  >;
-  updateMedication?: Resolver<
-    ResolversTypes['Medication'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationUpdateMedicationArgs, 'id' | 'input'>
-  >;
-  updatePet?: Resolver<
-    ResolversTypes['Pet'],
-    ParentType,
-    ContextType,
-    RequireFields<MutationUpdatePetArgs, 'id' | 'input'>
-  >;
+export type MutationResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = ResolversObject<{
+  createAppointment?: Resolver<ResolversTypes['Appointment'], ParentType, ContextType, RequireFields<MutationCreateAppointmentArgs, 'input'>>;
+  createMedicalRecord?: Resolver<ResolversTypes['MedicalRecord'], ParentType, ContextType, RequireFields<MutationCreateMedicalRecordArgs, 'input'>>;
+  createMedication?: Resolver<ResolversTypes['Medication'], ParentType, ContextType, RequireFields<MutationCreateMedicationArgs, 'input'>>;
+  createPet?: Resolver<ResolversTypes['Pet'], ParentType, ContextType, RequireFields<MutationCreatePetArgs, 'input'>>;
+  deletePet?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationDeletePetArgs, 'id'>>;
+  triggerSos?: Resolver<ResolversTypes['SosAlert'], ParentType, ContextType, RequireFields<MutationTriggerSosArgs, 'input'>>;
+  updateAppointment?: Resolver<ResolversTypes['Appointment'], ParentType, ContextType, RequireFields<MutationUpdateAppointmentArgs, 'id' | 'input'>>;
+  updateMedication?: Resolver<ResolversTypes['Medication'], ParentType, ContextType, RequireFields<MutationUpdateMedicationArgs, 'id' | 'input'>>;
+  updatePet?: Resolver<ResolversTypes['Pet'], ParentType, ContextType, RequireFields<MutationUpdatePetArgs, 'id' | 'input'>>;
 }>;
 
-export type PetResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['Pet'] = ResolversParentTypes['Pet'],
-> = ResolversObject<{
+export type PetResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Pet'] = ResolversParentTypes['Pet']> = ResolversObject<{
   appointments?: Resolver<Array<ResolversTypes['Appointment']>, ParentType, ContextType>;
   breed?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
@@ -641,68 +583,22 @@ export type PetResolvers<
   updatedAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
 }>;
 
-export type QueryResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query'],
-> = ResolversObject<{
-  appointment?: Resolver<
-    Maybe<ResolversTypes['Appointment']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryAppointmentArgs, 'id'>
-  >;
+export type QueryResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = ResolversObject<{
+  appointment?: Resolver<Maybe<ResolversTypes['Appointment']>, ParentType, ContextType, RequireFields<QueryAppointmentArgs, 'id'>>;
   me?: Resolver<ResolversTypes['User'], ParentType, ContextType>;
-  medicalRecord?: Resolver<
-    Maybe<ResolversTypes['MedicalRecord']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryMedicalRecordArgs, 'id'>
-  >;
-  medication?: Resolver<
-    Maybe<ResolversTypes['Medication']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryMedicationArgs, 'id'>
-  >;
+  medicalRecord?: Resolver<Maybe<ResolversTypes['MedicalRecord']>, ParentType, ContextType, RequireFields<QueryMedicalRecordArgs, 'id'>>;
+  medication?: Resolver<Maybe<ResolversTypes['Medication']>, ParentType, ContextType, RequireFields<QueryMedicationArgs, 'id'>>;
   myAppointments?: Resolver<Array<ResolversTypes['Appointment']>, ParentType, ContextType>;
   myPets?: Resolver<Array<ResolversTypes['Pet']>, ParentType, ContextType>;
-  pet?: Resolver<
-    Maybe<ResolversTypes['Pet']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryPetArgs, 'id'>
-  >;
-  petAppointments?: Resolver<
-    Array<ResolversTypes['Appointment']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryPetAppointmentsArgs, 'petId'>
-  >;
-  petMedicalRecords?: Resolver<
-    Array<ResolversTypes['MedicalRecord']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryPetMedicalRecordsArgs, 'petId'>
-  >;
-  petMedications?: Resolver<
-    Array<ResolversTypes['Medication']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryPetMedicationsArgs, 'petId'>
-  >;
-  user?: Resolver<
-    Maybe<ResolversTypes['User']>,
-    ParentType,
-    ContextType,
-    RequireFields<QueryUserArgs, 'id'>
-  >;
+  pet?: Resolver<Maybe<ResolversTypes['Pet']>, ParentType, ContextType, RequireFields<QueryPetArgs, 'id'>>;
+  petAppointments?: Resolver<Array<ResolversTypes['Appointment']>, ParentType, ContextType, RequireFields<QueryPetAppointmentsArgs, 'petId'>>;
+  petMedicalRecords?: Resolver<Array<ResolversTypes['MedicalRecord']>, ParentType, ContextType, RequireFields<QueryPetMedicalRecordsArgs, 'petId'>>;
+  petMedications?: Resolver<Array<ResolversTypes['Medication']>, ParentType, ContextType, RequireFields<QueryPetMedicationsArgs, 'petId'>>;
+  user?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType, RequireFields<QueryUserArgs, 'id'>>;
   users?: Resolver<Array<ResolversTypes['User']>, ParentType, ContextType>;
 }>;
 
-export type SosAlertResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['SosAlert'] = ResolversParentTypes['SosAlert'],
-> = ResolversObject<{
+export type SosAlertResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['SosAlert'] = ResolversParentTypes['SosAlert']> = ResolversObject<{
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   latitude?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
   longitude?: Resolver<Maybe<ResolversTypes['Float']>, ParentType, ContextType>;
@@ -712,32 +608,18 @@ export type SosAlertResolvers<
   userId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 }>;
 
-export type SubscriptionResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['Subscription'] = ResolversParentTypes['Subscription'],
-> = ResolversObject<{
-  sosAlert?: SubscriptionResolver<ResolversTypes['SosAlert'], 'sosAlert', ParentType, ContextType>;
-  syncStatus?: SubscriptionResolver<
-    ResolversTypes['SyncStatus'],
-    'syncStatus',
-    ParentType,
-    ContextType
-  >;
+export type SubscriptionResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Subscription'] = ResolversParentTypes['Subscription']> = ResolversObject<{
+  sosAlert?: SubscriptionResolver<ResolversTypes['SosAlert'], "sosAlert", ParentType, ContextType>;
+  syncStatus?: SubscriptionResolver<ResolversTypes['SyncStatus'], "syncStatus", ParentType, ContextType>;
 }>;
 
-export type SyncStatusResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['SyncStatus'] = ResolversParentTypes['SyncStatus'],
-> = ResolversObject<{
+export type SyncStatusResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['SyncStatus'] = ResolversParentTypes['SyncStatus']> = ResolversObject<{
   status?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   updatedAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
   userId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 }>;
 
-export type UserResolvers<
-  ContextType = GraphQLContext,
-  ParentType extends ResolversParentTypes['User'] = ResolversParentTypes['User'],
-> = ResolversObject<{
+export type UserResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['User'] = ResolversParentTypes['User']> = ResolversObject<{
   createdAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
   email?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
@@ -763,3 +645,4 @@ export type Resolvers<ContextType = GraphQLContext> = ResolversObject<{
   SyncStatus?: SyncStatusResolvers<ContextType>;
   User?: UserResolvers<ContextType>;
 }>;
+

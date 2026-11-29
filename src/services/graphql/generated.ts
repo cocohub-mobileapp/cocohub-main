@@ -1,19 +1,17 @@
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> =
-  | T
-  | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
-  ID: { input: string; output: string };
-  String: { input: string; output: string };
-  Boolean: { input: boolean; output: boolean };
-  Int: { input: number; output: number };
-  Float: { input: number; output: number };
-  DateTime: { input: string; output: string };
+  ID: { input: string; output: string; }
+  String: { input: string; output: string; }
+  Boolean: { input: boolean; output: boolean; }
+  Int: { input: number; output: number; }
+  Float: { input: number; output: number; }
+  DateTime: { input: string; output: string; }
 };
 
 export type Appointment = {
@@ -39,7 +37,7 @@ export enum AppointmentStatus {
   Confirmed = 'CONFIRMED',
   NoShow = 'NO_SHOW',
   Pending = 'PENDING',
-  Rescheduled = 'RESCHEDULED',
+  Rescheduled = 'RESCHEDULED'
 }
 
 export enum AppointmentType {
@@ -52,7 +50,7 @@ export enum AppointmentType {
   RoutineCheckup = 'ROUTINE_CHECKUP',
   SpecialistReferral = 'SPECIALIST_REFERRAL',
   Surgery = 'SURGERY',
-  Vaccination = 'VACCINATION',
+  Vaccination = 'VACCINATION'
 }
 
 export type CreateAppointmentInput = {
@@ -118,7 +116,7 @@ export enum MedicalRecordType {
   Other = 'other',
   Surgery = 'surgery',
   Treatment = 'treatment',
-  Vaccination = 'vaccination',
+  Vaccination = 'vaccination'
 }
 
 export type Medication = {
@@ -144,14 +142,14 @@ export enum MedicationFrequency {
   OnceDaily = 'once_daily',
   ThreeTimesDaily = 'three_times_daily',
   TwiceDaily = 'twice_daily',
-  Weekly = 'weekly',
+  Weekly = 'weekly'
 }
 
 export enum MedicationStatus {
   Active = 'active',
   Completed = 'completed',
   Discontinued = 'discontinued',
-  Paused = 'paused',
+  Paused = 'paused'
 }
 
 export type Mutation = {
@@ -167,39 +165,48 @@ export type Mutation = {
   updatePet: Pet;
 };
 
+
 export type MutationCreateAppointmentArgs = {
   input: CreateAppointmentInput;
 };
+
 
 export type MutationCreateMedicalRecordArgs = {
   input: CreateMedicalRecordInput;
 };
 
+
 export type MutationCreateMedicationArgs = {
   input: CreateMedicationInput;
 };
+
 
 export type MutationCreatePetArgs = {
   input: CreatePetInput;
 };
 
+
 export type MutationDeletePetArgs = {
   id: Scalars['ID']['input'];
 };
 
+
 export type MutationTriggerSosArgs = {
   input: TriggerSosInput;
 };
+
 
 export type MutationUpdateAppointmentArgs = {
   id: Scalars['ID']['input'];
   input: UpdateAppointmentInput;
 };
 
+
 export type MutationUpdateMedicationArgs = {
   id: Scalars['ID']['input'];
   input: UpdateMedicationInput;
 };
+
 
 export type MutationUpdatePetArgs = {
   id: Scalars['ID']['input'];
@@ -240,33 +247,41 @@ export type Query = {
   users: Array<User>;
 };
 
+
 export type QueryAppointmentArgs = {
   id: Scalars['ID']['input'];
 };
+
 
 export type QueryMedicalRecordArgs = {
   id: Scalars['ID']['input'];
 };
 
+
 export type QueryMedicationArgs = {
   id: Scalars['ID']['input'];
 };
+
 
 export type QueryPetArgs = {
   id: Scalars['ID']['input'];
 };
 
+
 export type QueryPetAppointmentsArgs = {
   petId: Scalars['ID']['input'];
 };
+
 
 export type QueryPetMedicalRecordsArgs = {
   petId: Scalars['ID']['input'];
 };
 
+
 export type QueryPetMedicationsArgs = {
   petId: Scalars['ID']['input'];
 };
+
 
 export type QueryUserArgs = {
   id: Scalars['ID']['input'];
@@ -288,7 +303,7 @@ export enum Species {
   Cat = 'cat',
   Dog = 'dog',
   Other = 'other',
-  Rabbit = 'rabbit',
+  Rabbit = 'rabbit'
 }
 
 export type Subscription = {
@@ -357,94 +372,115 @@ export type User = {
 export enum UserRole {
   Admin = 'admin',
   Owner = 'owner',
-  Vet = 'vet',
+  Vet = 'vet'
 }
 
-export type GetMeQueryVariables = Exact<{ [key: string]: never }>;
+export type AppointmentStatus =
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'CONFIRMED'
+  | 'NO_SHOW'
+  | 'PENDING'
+  | 'RESCHEDULED';
 
-export type GetMeQuery = { me: { id: string; email: string; name: string; role: UserRole } };
+export type AppointmentType =
+  | 'DENTAL'
+  | 'DIAGNOSTIC'
+  | 'EMERGENCY'
+  | 'FOLLOW_UP'
+  | 'GROOMING'
+  | 'NUTRITION_CONSULTATION'
+  | 'ROUTINE_CHECKUP'
+  | 'SPECIALIST_REFERRAL'
+  | 'SURGERY'
+  | 'VACCINATION';
 
-export type GetMyPetsQueryVariables = Exact<{ [key: string]: never }>;
-
-export type GetMyPetsQuery = {
-  myPets: Array<{
-    id: string;
-    name: string;
-    species: Species;
-    breed: string | null;
-    ownerId: string;
-  }>;
+export type CreatePetInput = {
+  breed?: string | null | undefined;
+  dateOfBirth?: string | null | undefined;
+  microchipId?: string | null | undefined;
+  name: string;
+  photoUrl?: string | null | undefined;
+  species: Species;
 };
+
+export type MedicalRecordType =
+  | 'checkup'
+  | 'other'
+  | 'surgery'
+  | 'treatment'
+  | 'vaccination';
+
+export type MedicationFrequency =
+  | 'as_needed'
+  | 'every_other_day'
+  | 'once_daily'
+  | 'three_times_daily'
+  | 'twice_daily'
+  | 'weekly';
+
+export type MedicationStatus =
+  | 'active'
+  | 'completed'
+  | 'discontinued'
+  | 'paused';
+
+export type Species =
+  | 'bird'
+  | 'cat'
+  | 'dog'
+  | 'other'
+  | 'rabbit';
+
+export type TriggerSosInput = {
+  latitude?: number | null | undefined;
+  longitude?: number | null | undefined;
+  message: string;
+  petId?: string | number | null | undefined;
+};
+
+export type UserRole =
+  | 'admin'
+  | 'owner'
+  | 'vet';
+
+export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetMeQuery = { me: { id: string, email: string, name: string, role: UserRole } };
+
+export type GetMyPetsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetMyPetsQuery = { myPets: Array<{ id: string, name: string, species: Species, breed: string | null, ownerId: string }> };
 
 export type GetPetQueryVariables = Exact<{
   id: string | number;
 }>;
 
-export type GetPetQuery = {
-  pet: {
-    id: string;
-    name: string;
-    species: Species;
-    breed: string | null;
-    dateOfBirth: string | null;
-    microchipId: string | null;
-    photoUrl: string | null;
-    ownerId: string;
-    medicalRecords: Array<{
-      id: string;
-      type: MedicalRecordType;
-      visitDate: string;
-      diagnosis: string | null;
-    }>;
-    medications: Array<{
-      id: string;
-      name: string;
-      dosage: string;
-      frequency: MedicationFrequency;
-      status: MedicationStatus;
-    }>;
-    appointments: Array<{
-      id: string;
-      date: string;
-      time: string;
-      type: AppointmentType;
-      status: AppointmentStatus;
-    }>;
-  } | null;
-};
+
+export type GetPetQuery = { pet: { id: string, name: string, species: Species, breed: string | null, dateOfBirth: string | null, microchipId: string | null, photoUrl: string | null, ownerId: string, medicalRecords: Array<{ id: string, type: MedicalRecordType, visitDate: string, diagnosis: string | null }>, medications: Array<{ id: string, name: string, dosage: string, frequency: MedicationFrequency, status: MedicationStatus }>, appointments: Array<{ id: string, date: string, time: string, type: AppointmentType, status: AppointmentStatus }> } | null };
 
 export type CreatePetMutationVariables = Exact<{
   input: CreatePetInput;
 }>;
 
-export type CreatePetMutation = {
-  createPet: { id: string; name: string; species: Species; breed: string | null; ownerId: string };
-};
+
+export type CreatePetMutation = { createPet: { id: string, name: string, species: Species, breed: string | null, ownerId: string } };
 
 export type TriggerSosMutationVariables = Exact<{
   input: TriggerSosInput;
 }>;
 
-export type TriggerSosMutation = {
-  triggerSos: { id: string; message: string; triggeredAt: string };
-};
 
-export type OnSosAlertSubscriptionVariables = Exact<{ [key: string]: never }>;
+export type TriggerSosMutation = { triggerSos: { id: string, message: string, triggeredAt: string } };
 
-export type OnSosAlertSubscription = {
-  sosAlert: {
-    id: string;
-    userId: string;
-    petId: string | null;
-    latitude: number | null;
-    longitude: number | null;
-    message: string;
-    triggeredAt: string;
-  };
-};
+export type OnSosAlertSubscriptionVariables = Exact<{ [key: string]: never; }>;
 
-export type OnSyncStatusSubscriptionVariables = Exact<{ [key: string]: never }>;
 
-export type OnSyncStatusSubscription = {
-  syncStatus: { userId: string; status: string; updatedAt: string };
-};
+export type OnSosAlertSubscription = { sosAlert: { id: string, userId: string, petId: string | null, latitude: number | null, longitude: number | null, message: string, triggeredAt: string } };
+
+export type OnSyncStatusSubscriptionVariables = Exact<{ [key: string]: never; }>;
+
+
+export type OnSyncStatusSubscription = { syncStatus: { userId: string, status: string, updatedAt: string } };

@@ -961,3 +961,51 @@ export async function updateServerPreferences(
 ): Promise<void> {
   await apiClient.patch('/api/notifications/preferences', prefs);
 }
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
+
+export async function sendSOS() {
+  if (Platform.OS === 'android') {
+    // Create notification channel for emergency alerts
+    await Notifications.createChannelAsync({
+      id: 'emergency_channel',
+      name: 'Emergency Alerts',
+      importance: Notifications.AndroidImportance.HIGH,
+      showBadge: true,
+      vibrationPattern: [0, 250, 250, 250],
+      sound: 'default',
+      lights: true,
+      color: '#FF0000'
+    });
+  }
+  
+  // Send notification
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: 'Emergency SOS',
+      body: 'Tap to send help request',
+      priority: Notifications.AndroidPriority.HIGH,
+      android: {
+        channelId: 'emergency_channel',
+        visibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+        allowWhileIdle: true,
+        fullScreenIntent: true,
+        ongoing: true,
+        showWhen: true,
+        category: 'SYSTEM_ALERT',
+        color: '#FF0000',
+        smallIcon: 'ic_stat_sos',
+        largeIcon: 'ic_stat_sos',
+        actions: [{
+          title: 'Send SOS',
+          pressAction: {
+            id: 'send_sos',
+            category: 'SYSTEM_ALERT',
+            launchActivity: 'SOSActivity'
+          }
+        }]
+      }
+    },
+    trigger: null
+  });
+}
