@@ -139,9 +139,6 @@ class OfflineQueue {
     // Persist to our own queue key for resilience
     await this.persistToQueue({ type, action, data });
 
-    // Also enqueue in syncService (which manages retries + conflicts)
-    await syncService.enqueue(type, action, data);
-
     if (this.isOnline) {
       await this.processQueue();
     } else {
